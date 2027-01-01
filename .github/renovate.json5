@@ -1,0 +1,33 @@
+{
+  $schema: "https://docs.renovatebot.com/renovate-schema.json",
+  extends: ["config:recommended"],
+  labels: ["dependencies"],
+
+  // 公開直後に取り下げ・乗っ取りされたリリースを掴まないよう、公開から 7 日寝かせる。
+  minimumReleaseAge: "7 days",
+  internalChecksFilter: "strict",
+
+  // 週に 1 回しか走らないので、1 時間あたりの上限は外す。
+  prHourlyLimit: 0,
+
+  // 後の rule が勝つ。types と formatter は patch でもそれぞれのグループに入れる。
+  packageRules: [
+    {
+      matchManagers: ["npm"],
+      matchUpdateTypes: ["patch"],
+      groupName: "patches",
+    },
+    {
+      matchManagers: ["npm"],
+      matchPackageNames: ["/eslint/", "/prettier/"],
+      groupName: "formatter",
+      separateMajorMinor: false,
+    },
+    {
+      matchManagers: ["npm"],
+      matchPackageNames: ["@types/**"],
+      groupName: "types",
+      separateMajorMinor: false,
+    },
+  ],
+}
